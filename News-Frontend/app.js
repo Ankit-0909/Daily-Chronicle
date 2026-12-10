@@ -10,9 +10,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         if (sessionCheck.ok) {
             const data = await sessionCheck.json();
+
             if (data.accessToken) {
-                window.location.href = 'feed.html';
-                return;
+                const payload = JSON.parse(
+                    atob(data.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))
+                );
+
+                if (payload.role === 'ROLE_USER') {
+                    window.location.href = 'feed.html';
+                    return;
+                }
             }
         }
     } catch (e) {
